@@ -1,0 +1,250 @@
+<h1>Plano de Execução e Cronograma da Migração e Modernização</h1>
+<h2>1. Introdução</h2>
+<p>Este documento apresenta o plano de execução detalhado e o cronograma para a migração e modernização do sistema legado. Baseado na análise do ambiente atual e na estratégia de modernização definida, este plano visa fornecer uma visão clara das etapas necessárias, estimativas de tempo e recursos, e os principais marcos para o sucesso do projeto. A abordagem será incremental e iterativa, focando na entrega de valor contínuo e na mitigação de riscos.</p>
+<h2>2. Premissas e Considerações</h2>
+<ul>
+<li><strong>Recursos Humanos:</strong> A disponibilidade e a capacidade da equipe de desenvolvimento existente, bem como a possibilidade de contratação ou treinamento de novos membros, são fatores críticos.</li>
+<li><strong>Conhecimento do Negócio:</strong> A colaboração ativa com os usuários-chave e especialistas no domínio é essencial para a extração e validação das regras de negócio.</li>
+<li><strong>Restrições Orçamentárias:</strong> O plano considera as limitações orçamentárias de um ente público, buscando soluções eficientes e de menor custo quando possível.</li>
+<li><strong>Ambientes:</strong> A existência de ambientes de desenvolvimento, homologação e produção separados é fundamental para a realização de testes e validações antes da implantação em produção.</li>
+<li><strong>Ferramentas:</strong> A utilização das ferramentas e metodologias pesquisadas será integrada ao plano de execução.</li>
+</ul>
+<h2>3. Detalhamento das Etapas de Execução</h2>
+<p>O plano de execução será dividido em grandes blocos, correspondendo às principais áreas da estratégia de modernização. Dentro de cada bloco, as etapas serão detalhadas com suas respectivas atividades.</p>
+<h3>3.1. Migração do Zim para PHP (Strangler Fig Pattern)</h3>
+<p>Esta é uma das frentes mais críticas e de maior risco, exigindo uma abordagem cuidadosa e incremental.</p>
+<h4>3.1.1. Etapa 1: Mapeamento e Documentação (Duração Estimada: 4-6 semanas)</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Identificação e catalogação de todos os módulos e funcionalidades implementadas em Zim.</li>
+<li>Priorização dos módulos Zim com base na criticidade de negócio e complexidade.</li>
+<li>Entrevistas com usuários-chave e especialistas para extrair e documentar as regras de negócio de cada módulo Zim.</li>
+<li>Criação de diagramas de fluxo de dados e de processo para as funcionalidades Zim.</li>
+<li>Desenvolvimento de testes de aceitação (automatizados, se possível) para cada funcionalidade Zim, garantindo que o comportamento atual seja capturado.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> Desenvolvedores (com foco em análise de sistemas), Analistas de Negócio, Usuários-chave.</li>
+<li><strong>Entregáveis:</strong> Documento de Mapeamento de Módulos Zim, Documento de Regras de Negócio, Suíte de Testes de Aceitação (especificações ou código).</li>
+</ul>
+<h4>3.1.2. Etapa 2: Criação de Fachadas/APIs (Duração Estimada: 3-5 semanas por conjunto de funcionalidades)</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Desenvolvimento de pequenas APIs ou fachadas em PHP para encapsular as funcionalidades do Zim. Inicialmente, essas fachadas chamarão o código Zim existente.</li>
+<li>Configuração de um gateway de API (se aplicável) para rotear as chamadas para as fachadas.</li>
+<li>Testes unitários e de integração das fachadas.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> Desenvolvedores PHP, Arquiteto de Software.</li>
+<li><strong>Entregáveis:</strong> Código das Fachadas/APIs, Documentação das APIs.</li>
+</ul>
+<h4>3.1.3. Etapa 3: Reescrita e Substituição Gradual (Duração Estimada: Variável, contínua ao longo do projeto)</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Para cada funcionalidade Zim, desenvolver a nova implementação em PHP utilizando o framework escolhido (e.g., Laravel/Symfony).</li>
+<li>Refatoração do código PHP existente para integrar as novas funcionalidades e aderir ao framework.</li>
+<li>Redirecionamento das chamadas das fachadas para a nova implementação em PHP.</li>
+<li>Execução dos testes de aceitação desenvolvidos na Etapa 1 para validar a nova implementação.</li>
+<li>Testes de performance e segurança da nova funcionalidade.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> Desenvolvedores PHP, QA (Quality Assurance).</li>
+<li><strong>Entregáveis:</strong> Código PHP modernizado, Relatórios de Teste, Funcionalidades Zim substituídas em produção.</li>
+</ul>
+<h4>3.1.4. Etapa 4: Desativação do Zim (Duração Estimada: Conforme módulos são substituídos)</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Remoção do código Zim do ambiente de produção após a completa substituição e validação de todas as suas funcionalidades.</li>
+<li>Arquivamento do código Zim para referência futura, se necessário.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> Desenvolvedores, Administradores de Sistema.</li>
+<li><strong>Entregáveis:</strong> Código Zim removido do ambiente de produção.</li>
+</ul>
+<h3>3.2. Atualização de Versões PHP e Adoção de Frameworks (Duração Estimada: 6-8 semanas para atualização inicial, contínua para adoção do framework)</h3>
+<p>Esta frente pode ocorrer em paralelo com a migração do Zim, com a adoção do framework sendo um processo mais longo e gradual.</p>
+<h4>3.2.1. Etapa 1: Análise e Refatoração para Compatibilidade PHP</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Utilizar ferramentas de análise estática (PHPStan, Psalm) para identificar incompatibilidades com a versão alvo do PHP.</li>
+<li>Refatorar o código PHP existente para resolver as incompatibilidades, utilizando ferramentas como Rector para automação onde possível.</li>
+<li>Criação de testes unitários e de integração para o código PHP existente, se não existirem.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> Desenvolvedores PHP.</li>
+<li><strong>Entregáveis:</strong> Código PHP refatorado, Relatório de Análise de Compatibilidade.</li>
+</ul>
+<h4>3.2.2. Etapa 2: Atualização do Ambiente PHP</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Atualizar o ambiente de desenvolvimento e homologação para a nova versão do PHP.</li>
+<li>Executar testes abrangentes no ambiente de homologação para garantir a estabilidade e performance.</li>
+<li>Planejar e executar a atualização do ambiente de produção com tempo de inatividade mínimo.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> Administradores de Sistema, Desenvolvedores PHP, QA.</li>
+<li><strong>Entregáveis:</strong> Ambientes atualizados, Relatórios de Teste de Homologação.</li>
+</ul>
+<h4>3.2.3. Etapa 3: Adoção do Framework PHP</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Definição do framework a ser utilizado (Laravel ou Symfony).</li>
+<li>Treinamento da equipe no framework escolhido.</li>
+<li>Implementação de novos módulos e funcionalidades já utilizando o framework.</li>
+<li>Refatoração incremental de módulos PHP existentes para se adequarem à estrutura do framework, priorizando áreas críticas ou de alta manutenção.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> Desenvolvedores PHP, Especialistas em Framework (consultoria ou treinamento).</li>
+<li><strong>Entregáveis:</strong> Novos módulos em framework, Módulos refatorados, Documentação de padrões de desenvolvimento.</li>
+</ul>
+<h3>3.3. Estratégia para o Oracle 9i (Duração Estimada: Variável, dependendo da opção escolhida)</h3>
+<p>A abordagem para o Oracle 9i é a mais complexa e dependerá da viabilidade das opções.</p>
+<h4>3.3.1. Opção A: Migração para Oracle 19c+</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Análise aprofundada da "restrição de conexão" e busca por soluções (e.g., drivers específicos, tunelamento de rede).</li>
+<li>Planejamento da migração gradual: 9i -&gt; 11g -&gt; 19c (ou versão mais recente).</li>
+<li>Utilização de Oracle GoldenGate para replicação de dados e minimização de downtime.</li>
+<li>Testes de compatibilidade e performance em cada etapa da migração.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> DBAs Oracle experientes, Desenvolvedores (para ajustes no código SQL/ORM).</li>
+<li><strong>Entregáveis:</strong> Banco de dados Oracle atualizado, Relatórios de Teste de Migração.</li>
+</ul>
+<h4>3.3.2. Opção B: Migração para Banco de Dados Alternativo (e.g., PostgreSQL)</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Análise de compatibilidade do esquema e das queries SQL com o PostgreSQL.</li>
+<li>Desenvolvimento de scripts ETL para migração de dados.</li>
+<li>Refatoração do código PHP e Java para utilizar o PostgreSQL (com ou sem ORM).</li>
+<li>Testes de performance e integridade dos dados no novo SGBD.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> DBAs (PostgreSQL), Desenvolvedores PHP/Java, Especialistas em ETL.</li>
+<li><strong>Entregáveis:</strong> Banco de dados PostgreSQL em produção, Código da aplicação adaptado.</li>
+</ul>
+<h4>3.3.3. Opção C: Camada de Abstração (Curto/Médio Prazo)</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Implementação de uma camada de abstração de banco de dados no código PHP e Java (e.g., Doctrine ORM).</li>
+<li>Adaptação das queries SQL para utilizar a camada de abstração.</li>
+<li>Testes abrangentes para garantir que a camada de abstração funcione corretamente com o Oracle 9i.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> Desenvolvedores PHP/Java.</li>
+<li><strong>Entregáveis:</strong> Código com camada de abstração implementada.</li>
+</ul>
+<h3>3.4. Atualização e Otimização das Imagens Docker (Duração Estimada: 4-6 semanas para setup inicial, contínua)</h3>
+<p>Esta frente é um processo contínuo de melhoria e automação.</p>
+<h4>3.4.1. Etapa 1: Inventário e Análise de Vulnerabilidades</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Mapeamento de todas as imagens Docker existentes e suas dependências.</li>
+<li>Varredura das imagens com ferramentas como Trivy para identificar vulnerabilidades.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> Engenheiros de DevOps, Analistas de Segurança.</li>
+<li><strong>Entregáveis:</strong> Relatório de Inventário de Imagens Docker, Relatório de Vulnerabilidades.</li>
+</ul>
+<h4>3.4.2. Etapa 2: Reconstrução de Imagens e Padronização</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Criação de novos Dockerfiles utilizando imagens base oficiais e leves.</li>
+<li>Implementação de multi-stage builds.</li>
+<li>Padronização dos Dockerfiles para PHP e Java.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> Engenheiros de DevOps, Desenvolvedores.</li>
+<li><strong>Entregáveis:</strong> Novos Dockerfiles, Imagens Docker atualizadas.</li>
+</ul>
+<h4>3.4.3. Etapa 3: Integração com CI/CD e Monitoramento</h4>
+<ul>
+<li><strong>Atividades:</strong><ul>
+<li>Configuração do pipeline de CI/CD para automação da construção, varredura e deploy das imagens Docker.</li>
+<li>Implementação de ferramentas de monitoramento (Prometheus, Grafana) para os containers em produção.</li>
+</ul>
+</li>
+<li><strong>Recursos Necessários:</strong> Engenheiros de DevOps.</li>
+<li><strong>Entregáveis:</strong> Pipeline CI/CD configurado, Dashboards de Monitoramento.</li>
+</ul>
+<h2>4. Cronograma Simplificado (Exemplo)</h2>
+<p>O cronograma abaixo é uma estimativa e deve ser ajustado com base na disponibilidade real de recursos e na complexidade específica de cada módulo. As fases podem se sobrepor.</p>
+<p>| Fase | Duração Estimada | Marcos Principais | Dependências | Notas |
+|---|---|---|---|---|
+| <strong>Fase 1: Análise e Diagnóstico</strong> | 2-3 semanas | Documento de Análise Concluído | N/A | Concluída |
+| <strong>Fase 2: Pesquisa de Ferramentas e Estratégias</strong> | 2-3 semanas | Documento de Pesquisa Concluído | N/A | Concluída |
+| <strong>Fase 3: Desenvolvimento da Estratégia</strong> | 2-3 semanas | Documento de Estratégia Concluído | N/A | Concluída |
+| <strong>Fase 4: Plano de Execução e Cronograma</strong> | 2-3 semanas | Documento de Plano e Cronograma Concluído | Fases 1, 2, 3 | Em andamento |
+| <strong>Fase 5: Migração Zim para PHP (Mapeamento)</strong> | 4-6 semanas | Testes de Aceitação Zim | Fases 1, 2, 3 | Início após Fases 1-3 |
+| <strong>Fase 6: Migração Zim para PHP (Fachadas)</strong> | 3-5 semanas/func. | APIs Zim em Produção | Fase 5 | Pode iniciar em paralelo com a Etapa 1 da Migração Zim |
+| <strong>Fase 7: Migração Zim para PHP (Reescrita)</strong> | Contínua | Módulos Zim substituídos | Fases 5, 6 | Processo iterativo |
+| <strong>Fase 8: Atualização PHP (Análise/Refatoração)</strong> | 6-8 semanas | Código PHP Compatível | Fases 1, 2, 3 | Pode iniciar em paralelo com a Migração Zim |
+| <strong>Fase 9: Atualização PHP (Ambiente)</strong> | 2-4 semanas | Ambientes PHP Atualizados | Fase 8 | |
+| <strong>Fase 10: Adoção Framework PHP</strong> | Contínua | Novos Módulos em Framework | Fases 8, 9 | Início após atualização PHP |
+| <strong>Fase 11: Oracle 9i (Análise/Planejamento)</strong> | 4-6 semanas | Plano de Migração Oracle | Fases 1, 2, 3 | Crítico, definir caminho |
+| <strong>Fase 12: Oracle 9i (Execução)</strong> | Variável | Banco de Dados Atualizado/Migrado | Fase 11 | |
+| <strong>Fase 13: Docker (Inventário/Análise)</strong> | 2-3 semanas | Relatório de Vulnerabilidades Docker | N/A | |
+| <strong>Fase 14: Docker (Reconstrução/CI/CD)</strong> | 4-6 semanas | Pipeline Docker Automatizado | Fase 13 | |</p>
+<h2>5. Marcos e Entregáveis Principais</h2>
+<ul>
+<li><strong>Mês 1-2:</strong> Conclusão da Análise de Ambiente, Pesquisa de Ferramentas e Estratégias, e Definição da Estratégia de Migração.</li>
+<li><strong>Mês 3-4:</strong> Início da migração do Zim para PHP (Mapeamento e Fachadas), Início da análise e refatoração para atualização do PHP.</li>
+<li><strong>Mês 5-6:</strong> Primeiras funcionalidades Zim substituídas em PHP, Ambientes PHP atualizados, Definição e início da execução da estratégia Oracle.</li>
+<li><strong>Contínuo:</strong> Reescrita incremental de funcionalidades Zim, Adoção do framework PHP em novos desenvolvimentos e refatorações, Atualização e otimização contínua das imagens Docker.</li>
+</ul>
+<h2>6. Conclusão do Plano de Execução</h2>
+<p>Este plano de execução e cronograma fornece um roteiro para a modernização do sistema legado. A flexibilidade e a capacidade de adaptação serão cruciais, dada a complexidade e as incertezas inerentes a projetos de legado. A comunicação contínua, o monitoramento do progresso e a gestão de riscos serão fundamentais para o sucesso. O próximo passo é definir as estratégias para gestão de recursos e conhecimento, abordando as restrições de pessoal e a necessidade de preservar o conhecimento do negócio.</p>
+<h2>Plano de Execução, Cronograma e Alocação de Recursos</h2>
+<p>Este plano detalha as etapas de execução do projeto de migração e modernização do sistema legado, incluindo um cronograma estimado e a alocação de recursos humanos. É importante ressaltar que o cronograma é uma estimativa e pode ser ajustado com base na complexidade real das funcionalidades, na disponibilidade de recursos e nos resultados das fases iniciais de análise e mapeamento.</p>
+<h3>Cronograma Estimado do Projeto</h3>
+<p>O projeto será dividido em fases, com durações estimadas que podem se sobrepor, refletindo a abordagem incremental e contínua. As durações são apresentadas em meses a partir do início do projeto.</p>
+<p>| Fase | Descrição | Duração Estimada (Meses) | Marcos Principais | Dependências |
+| :--- | :--- | :---: | :--- | :--- |
+| <strong>Fase 1</strong> | Análise Aprofundada e Planejamento Detalhado | 1-2 | Mapeamento Zim concluído, Arquitetura Alvo definida, Ambiente Dev/CI/CD configurado | Nenhuma | 
+| <strong>Fase 2</strong> | Migração do Zim para PHP | 3-9 | APIs/Fachadas PHP desenvolvidas, Funcionalidades Zim reescritas em PHP | Fase 1 | 
+| <strong>Fase 3</strong> | Atualização do PHP e Adoção de Framework | 4-12 | PHP atualizado, Framework integrado, Imagens Docker otimizadas | Fase 1 | 
+| <strong>Fase 4</strong> | Estratégia para o Oracle 9i | 6-18 | Camada de abstração implementada, Banco de dados migrado/atualizado | Fase 1 | 
+| <strong>Fase 5</strong> | Otimização Docker e Serviços Java | 9-24 | Imagens Docker otimizadas, Orquestração de contêineres, Serviços Java modernizados | Fase 1, 2, 3 | 
+| <strong>Fase 6</strong> | Gestão de Recursos, Conhecimento e Integração de IA | Contínuo | Base de conhecimento atualizada, Equipe capacitada, Ferramentas IA integradas | Todas as fases | </p>
+<p><strong>Observações sobre o Cronograma:</strong></p>
+<ul>
+<li><strong>Flexibilidade:</strong> O cronograma é dinâmico e será revisado e ajustado conforme o progresso e os desafios encontrados. A natureza incremental do projeto permite essa flexibilidade.</li>
+<li><strong>Paralelismo:</strong> Algumas fases podem ser executadas em paralelo, especialmente as fases de migração do Zim para PHP, atualização do PHP e a estratégia para o Oracle 9i, desde que haja recursos e planejamento adequados.</li>
+<li><strong>MVP (Minimum Viable Product):</strong> A entrega de valor será contínua, com a liberação de funcionalidades migradas e modernizadas em pequenos ciclos, permitindo feedback antecipado e ajustes de rota.</li>
+</ul>
+<h3>Alocação de Recursos Humanos</h3>
+<p>A estrutura de equipe proposta visa equilibrar a sustentação do sistema legado com a aceleração do projeto de modernização. A nova <em>squad</em> dedicada será fundamental para impulsionar a migração, enquanto o time atual continuará garantindo a operação e a evolução crítica do sistema.</p>
+<h4>Time Atual (Sustentação e Evolução Crítica)</h4>
+<p>Composição: 7 pessoas</p>
+<ul>
+<li><strong>1 GP (Gerente de Projetos):</strong> Gestão do backlog de sustentação, comunicação com o cliente, priorização de demandas críticas.</li>
+<li><strong>1 Analista de Negócios:</strong> Levantamento de requisitos para evolução crítica, apoio ao time de desenvolvimento na compreensão das regras de negócio existentes.</li>
+<li><strong>2 Programadores PHP:</strong> Manutenção e desenvolvimento de novas funcionalidades no PHP legado, apoio à nova <em>squad</em> em questões de negócio e código existente.</li>
+<li><strong>1 Programador ZIM:</strong> Sustentação do código ZIM existente, apoio à nova <em>squad</em> na compreensão do código ZIM e regras de negócio específicas.</li>
+<li><strong>1 Programador JAVA:</strong> Sustentação do código JAVA existente, apoio à nova <em>squad</em> em questões de negócio e código existente.</li>
+<li><strong>1 DBA (Oracle 9i):</strong> Sustentação do banco de dados Oracle 9i, apoio à nova <em>squad</em> na compreensão do esquema e dados, e na estratégia de migração do banco de dados.</li>
+</ul>
+<h4>Nova Squad (Migração e Modernização)</h4>
+<p>Composição: 5 pessoas</p>
+<ul>
+<li><strong>1 Tech Lead/Arquiteto:</strong> Liderança técnica da <em>squad</em>, definição de arquitetura para os novos componentes, mentoria técnica, garantia de boas práticas.</li>
+<li><strong>2 Desenvolvedores Full-stack (PHP/Java):</strong> Desenvolvimento das novas funcionalidades em PHP (com framework) e modernização dos serviços Java, com foco em qualidade, testes e segurança.</li>
+<li><strong>1 QA/Testador (Automação):</strong> Responsável pela automação de testes (unitários, integração, E2E), garantia da qualidade das entregas, criação e manutenção de pipelines de teste.</li>
+<li><strong>1 DevOps/Engenheiro de Plataforma:</strong> Responsável pela configuração e manutenção do ambiente de CI/CD, otimização de imagens Docker, orquestração de contêineres, e implementação de práticas DevSecOps.</li>
+</ul>
+<h4>Colaboração entre as Squads</h4>
+<p>A colaboração entre o time atual e a nova <em>squad</em> será essencial para o sucesso do projeto. Isso será facilitado por:</p>
+<ul>
+<li><strong>Sessões de Transferência de Conhecimento:</strong> Reuniões regulares onde os especialistas do time atual compartilham seu conhecimento sobre o sistema legado e as regras de negócio com a nova <em>squad</em>.</li>
+<li><strong>Documentação Compartilhada:</strong> Utilização de uma base de conhecimento centralizada (Docs as Code) para que ambas as equipes tenham acesso à documentação atualizada.</li>
+<li><strong>Comunicação Contínua:</strong> Canais de comunicação abertos e frequentes para resolução de dúvidas, alinhamento de expectativas e coordenação de atividades.</li>
+<li><strong>Apoio Mútuo:</strong> O time atual fornecerá o apoio necessário para a nova <em>squad</em> em termos de acesso ao ambiente, dados e informações sobre o sistema legado, sem que isso comprometa suas entregas críticas.</li>
+</ul>
+<h3>Gestão de Riscos e Mitigação</h3>
+<ul>
+<li><strong>Dependência de Pessoas-Chave:</strong> Mitigada por sessões de transferência de conhecimento, documentação colaborativa (Docs as Code) e uso de ferramentas de IA para extração de conhecimento.</li>
+<li><strong>Interferência na Vazão Atual:</strong> Minimizada pela criação de uma <em>squad</em> apartada com foco exclusivo na migração, e por um planejamento cuidadoso das interações com o time de sustentação.</li>
+<li><strong>Curva de Aprendizado:</strong> Gerenciada por treinamentos contínuos, mentoria e a adoção de frameworks e ferramentas que aceleram o desenvolvimento.</li>
+<li><strong>Vulnerabilidades de Segurança:</strong> Abordadas pela implementação de práticas DevSecOps em todo o pipeline de desenvolvimento e pela atualização contínua das tecnologias.</li>
+<li><strong>Complexidade da Migração do Oracle 9i:</strong> Reduzida pela implementação de uma camada de abstração e pela escolha de uma estratégia de migração de banco de dados que minimize o impacto.</li>
+</ul>
+<p>Este plano de execução e alocação de recursos fornece uma estrutura sólida para a modernização do sistema legado, equilibrando a necessidade de inovação com a continuidade das operações críticas.</p>

@@ -1,0 +1,66 @@
+<h1>Análise e Diagnóstico do Ambiente Atual</h1>
+<h2>1. Introdução</h2>
+<p>Este documento tem como objetivo apresentar uma análise detalhada do ambiente atual do sistema legado, identificando seus componentes, tecnologias envolvidas, dependências, e os desafios inerentes à sua modernização. O sistema em questão é composto majoritariamente por PHP (90%), com parcelas menores em Zim (5%) e Java (5%), e utiliza Oracle 9i como sistema gerenciador de banco de dados (SGBD). Além disso, o ambiente enfrenta desafios relacionados à desatualização tecnológica, ausência de um framework de desenvolvimento PHP, e restrições de recursos humanos e conhecimento do negócio.</p>
+<h2>2. Arquitetura do Sistema Legado</h2>
+<p>O sistema legado apresenta uma arquitetura heterogênea, com diferentes tecnologias coexistindo e interagindo. A compreensão aprofundada dessa arquitetura é crucial para planejar uma migração e modernização eficazes.</p>
+<h3>2.1. Componentes e Tecnologias</h3>
+<ul>
+<li><strong>PHP (90%):</strong> A maior parte do sistema é desenvolvida em PHP. No entanto, a versão do PHP está desatualizada e não há um framework de desenvolvimento estabelecido, indicando um código </li>
+</ul>
+<p>baseado em 'PHP raiz'. Isso implica em desafios significativos em termos de manutenibilidade, escalabilidade, segurança e adoção de boas práticas de desenvolvimento. A ausência de um framework dificulta a padronização do código, a reutilização de componentes e a integração de novas funcionalidades de forma eficiente. Além disso, a desatualização da versão do PHP pode expor o sistema a vulnerabilidades de segurança conhecidas e impedir o uso de recursos e melhorias de performance disponíveis em versões mais recentes.</p>
+<ul>
+<li>
+<p><strong>Zim (5%):</strong> Uma pequena, mas crítica, parcela do sistema é desenvolvida em Zim, uma linguagem com mais de 40 anos. A existência de código em Zim representa um alto risco para a continuidade do negócio, dada a escassez de profissionais com conhecimento nessa tecnologia e a dificuldade de manutenção e evolução. A migração desse componente para PHP é uma prioridade para reduzir a dependência de tecnologia obsoleta e mitigar riscos operacionais.</p>
+</li>
+<li>
+<p><strong>Java (5%):</strong> Outra pequena parte do sistema é desenvolvida em Java. Embora o Java seja uma tecnologia mais moderna e amplamente utilizada, a menção de que os fontes Java estão em Docker, mas desatualizados, sugere que também há um débito técnico a ser endereçado nessa frente. A atualização das versões do Java e das imagens Docker é importante para garantir a segurança, performance e compatibilidade com outras tecnologias.</p>
+</li>
+<li>
+<p><strong>Oracle 9i:</strong> O sistema utiliza Oracle 9i como SGBD. Esta é uma versão extremamente antiga do Oracle, que não recebe mais suporte e apresenta sérias restrições de conexão com versões mais atuais. A dependência do Oracle 9i é um dos maiores entraves para a modernização do sistema, pois impede a atualização do banco de dados e, consequentemente, a adoção de novas tecnologias e funcionalidades que dependam de versões mais recentes do SGBD. A migração ou atualização do banco de dados é um desafio complexo que exigirá um planejamento cuidadoso.</p>
+</li>
+</ul>
+<h3>2.2. Ambiente de Execução</h3>
+<p>Os fontes PHP e Java já estão em Docker, o que é um ponto positivo em termos de portabilidade e isolamento. No entanto, o fato de as imagens Docker estarem desatualizadas indica a necessidade de um processo de atualização e otimização dessas imagens, garantindo que contenham as versões mais recentes das linguagens e suas dependências, além de estarem configuradas de forma segura e eficiente.</p>
+<h2>3. Desafios e Restrições</h2>
+<p>A modernização deste sistema legado é permeada por diversos desafios e restrições que precisam ser cuidadosamente considerados no plano de migração.</p>
+<h3>3.1. Desatualização Tecnológica</h3>
+<p>A desatualização generalizada das tecnologias (PHP, Zim, Oracle 9i, Docker) é o principal desafio. Isso acarreta em:</p>
+<ul>
+<li><strong>Vulnerabilidades de Segurança:</strong> Versões antigas de software não recebem mais patches de segurança, tornando o sistema suscetível a ataques cibernéticos.</li>
+<li><strong>Dificuldade de Manutenção:</strong> A falta de suporte e a escassez de profissionais com conhecimento em tecnologias obsoletas dificultam a manutenção corretiva e evolutiva do sistema.</li>
+<li><strong>Incompatibilidade:</strong> A incompatibilidade com novas tecnologias e ferramentas impede a adoção de soluções modernas que poderiam trazer ganhos de produtividade e performance.</li>
+<li><strong>Performance:</strong> Versões mais antigas de software geralmente apresentam menor performance em comparação com suas contrapartes mais recentes.</li>
+</ul>
+<h3>3.2. Ausência de Framework PHP</h3>
+<p>A ausência de um framework de desenvolvimento no PHP </p>
+<p>raiz gera um código desorganizado, com alta duplicação e baixa reusabilidade. Isso aumenta o tempo e o custo de desenvolvimento, além de dificultar a integração de novos desenvolvedores ao projeto. A adoção de um framework moderno é essencial para padronizar o desenvolvimento, melhorar a qualidade do código e acelerar a entrega de novas funcionalidades.</p>
+<h3>3.3. Restrições de Recursos Humanos e Conhecimento do Negócio</h3>
+<p>Um dos desafios mais críticos é a restrição de pessoas que conhecem o sistema e a regra de negócio a fundo. Em um contrato com poucas pessoas e um cliente público com dificuldade de expansões, a perda de conhecimento é um risco iminente. Isso impacta diretamente:</p>
+<ul>
+<li><strong>Mapeamento de Regras de Negócio:</strong> A dificuldade em extrair e documentar as regras de negócio embutidas no código legado, especialmente nas partes em Zim, pode levar a falhas na migração e na implementação de novas funcionalidades.</li>
+<li><strong>Curva de Aprendizagem:</strong> Novos membros da equipe terão uma curva de aprendizagem íngreme devido à falta de documentação e à complexidade do código legado.</li>
+<li><strong>Dependência de Pessoas Chave:</strong> A dependência de um pequeno grupo de pessoas para o conhecimento do sistema cria um ponto único de falha, aumentando o risco de interrupções e atrasos no projeto.</li>
+</ul>
+<h3>3.4. Restrições de Atualização do SGBD Oracle 9i</h3>
+<p>A impossibilidade de atualizar o Oracle 9i devido a restrições de conexão com versões mais atuais é um gargalo significativo. Isso limita a capacidade de:</p>
+<ul>
+<li><strong>Aproveitar Novas Funcionalidades:</strong> Versões mais recentes do Oracle oferecem melhorias de performance, segurança e novas funcionalidades que não podem ser utilizadas.</li>
+<li><strong>Garantir Compatibilidade:</strong> A incompatibilidade com novas versões de sistemas operacionais e outras tecnologias pode gerar problemas de estabilidade e performance.</li>
+<li><strong>Suporte e Segurança:</strong> A falta de suporte e atualizações de segurança para o Oracle 9i expõe o banco de dados a vulnerabilidades e riscos de perda de dados.</li>
+</ul>
+<h2>4. Módulos Críticos e Zim</h2>
+<p>É fundamental identificar os módulos críticos do sistema e, em particular, aqueles desenvolvidos em Zim. A migração do Zim para PHP deve ser priorizada, pois essa tecnologia representa o maior risco de obsolescência e falta de conhecimento. Um mapeamento detalhado desses módulos permitirá um planejamento mais preciso da migração, minimizando impactos e garantindo a continuidade das operações.</p>
+<h2>5. Conclusão da Análise</h2>
+<p>A análise do ambiente atual revela um cenário complexo, com múltiplos desafios tecnológicos e humanos. A modernização do sistema legado exigirá uma abordagem estratégica e faseada, com foco na mitigação de riscos, na otimização de recursos e na transferência de conhecimento. O próximo passo será a pesquisa de ferramentas e estratégias de migração que possam auxiliar na superação desses desafios.</p>
+<h3>Estrutura da Equipe e Necessidades de Expansão</h3>
+<p>Atualmente, a equipe de desenvolvimento é composta por 7 pessoas, incluindo Gerente de Projetos (GP), Analista, Programadores PHP, ZIM e JAVA, e um DBA. Esta equipe é responsável pela sustentação e evolução contínua do sistema legado. No entanto, a complexidade do ambiente e a necessidade de apoiar a migração sem comprometer a vazão de entrega crítica atual, levam à necessidade de uma expansão estratégica.</p>
+<p>A proposta é incluir mais 5 pessoas em uma <em>squad</em> apartada. Esta nova <em>squad</em> terá como foco principal o projeto de migração e modernização, necessitando de apoio e informações do time atual, mas operando de forma a não interferir na vazão de entrega das demandas críticas existentes. Isso implica em uma cuidadosa gestão de dependências e comunicação entre as equipes.</p>
+<h3>Visão de Integração de Ferramentas de IA e Boas Práticas</h3>
+<p>Para otimizar o processo de migração e modernização, há um forte interesse em adotar ferramentas e práticas que alavancam a Inteligência Artificial. As principais áreas de interesse incluem:</p>
+<ul>
+<li><strong>Documentação com IA:</strong> Utilização de IA para apoiar a geração de documentação a partir de gravações de reuniões e discussões sobre o sistema e regras de negócio. Isso visa mitigar a dependência de pessoas-chave com conhecimento aprofundado.</li>
+<li><strong>Docs as Code:</strong> Adoção de uma abordagem onde os requisitos e a documentação técnica são tratados como código, versionados e gerenciados em repositórios. Isso servirá como uma base de conhecimento estruturada para a IA apoiar na implementação e manutenção.</li>
+<li><strong>Testes End-to-End (E2E) e CI/CD:</strong> Implementação de testes automatizados de ponta a ponta para garantir a qualidade e a integridade do sistema durante e após a migração. A integração contínua e a entrega contínua (CI/CD) serão fundamentais para agilizar o ciclo de desenvolvimento e implantação.</li>
+<li><strong>Segurança e Vulnerabilidades:</strong> Foco contínuo na segurança do sistema, com a utilização de ferramentas e práticas para identificar e mitigar vulnerabilidades, especialmente considerando a atualização de tecnologias e a migração de componentes legados.</li>
+<li><strong>Ferramenta de Design com IA:</strong> Exploração de uma ferramenta de IA capaz de realizar engenharia reversa a partir de telas e código-fonte, gerando documentação funcional. Além disso, essa ferramenta poderia auxiliar na identificação de telas desnecessárias ou obsoletas, otimizando a interface do usuário e a arquitetura do sistema.</li>
+</ul>
